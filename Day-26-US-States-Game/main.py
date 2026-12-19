@@ -2,27 +2,35 @@ import turtle
 import pandas as pd
 
 screen = turtle.Screen()
-timmy = turtle.Turtle()
-state_count = []
 image = "blank_states_img.gif"
-screen.title(f"US Quiz Game")
+screen.title("US Quiz Game")
 screen.addshape(image)
 turtle.shape(image)
 
 data = pd.read_csv("50_states.csv")
-while len(state_count) < 50:
-    answer_state = screen.textinput(title=f"Guess the State {len(state_count)}/50",prompt="What's another state's name?").title()#actually stores answer in string
-    guessed_state = data["state"].isin([answer_state]) #It gives answer in boolean data type
-    if answer_state in data["state"].values :
-        if answer_state not in state_count:
-            state_count.append(answer_state)
-            correct_ans = data[data["state"] == answer_state]
-            x = correct_ans["x"].values[0]
-            y = correct_ans["y"].values[0]
-            timmy.penup()
-            timmy.hideturtle()
-            timmy.goto(x,y)
-            timmy.write(answer_state)
+all_states = data.state.to_list()
+guessed_state=[]
+
+while len(guessed_state) < 50:
+    answer_state = screen.textinput(title=f"Guess the State {len(guessed_state)}/50",prompt="What's the another state").title()
+    if answer_state == "Exit":
+        missing_states = [] #missed_answers = list(set(all_states) - set(guessed_state))
+        for state in all_states:
+            if state not in guessed_state:
+                missing_states.append(state)
+        new_data = pd.DataFrame(missing_states)
+        new_data.to_csv("learn_this_states.csv")
+        break
+    if answer_state in all_states :
+        guessed_state.append(answer_state)
+        t = turtle.Turtle()
+        t.penup()
+        t.hideturtle()
+        state_data = data[data.state == answer_state]
+        t.goto(state_data.x.item(), state_data.y.item())
+        t.write(answer_state)
+
+
 
 
 
