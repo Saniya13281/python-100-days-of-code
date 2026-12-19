@@ -8,17 +8,18 @@ from fontTools.afmLib import readlines
     #Hint2: This method will also help you: https://www.w3schools.com/python/ref_string_replace.asp
         #Hint3: This method will help you: https://www.w3schools.com/python/ref_string_strip.asp
 
+PLACEHOLDER = "[name]"
 
 file = open("Input/Letters/starting_letter.txt")
 letter = file.read()
 
-names = open("Input/Names/invited_names.txt")
+names = open("./Input/Names/invited_names.txt")
 txt = names.readlines()
 for name in txt:
     name = name.strip()
-    new_letter =letter.replace("[name]",name)
+    new_letter =letter.replace(PLACEHOLDER,name)
     print(new_letter)
 
-    file = open(f"Output/ReadyToSend/{name}.txt",mode="w")
+    file = open(f"./Output/ReadyToSend/{name}.txt",mode="w")
     file.write(new_letter)
 
